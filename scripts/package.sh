@@ -31,6 +31,8 @@ copy_notices() {
   local dest=$1
   mkdir -p "$dest/licenses"
   cp README.md "$dest"
+  mkdir -p "$dest/docs/images"
+  cp docs/images/rtsp-player-live.png "$dest/docs/images/"
   cp "$(go list -m -f '{{.Dir}}' github.com/vivaui/viva)/LICENSE" "$dest/licenses/VIVA-LICENSE"
   cp "$(go list -m -f '{{.Dir}}' github.com/vivaui/viva)/THIRD_PARTY_NOTICES.md" "$dest/licenses/VIVA-NOTICES.md"
   if [[ -n ${VLC_SOURCE_ARCHIVE:-} ]]; then
