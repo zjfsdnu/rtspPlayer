@@ -66,9 +66,9 @@
            Viva ui/image       系统音频输出
 ```
 
-- 应用和 Viva 构建工具固定使用 `github.com/vivaui/viva v0.7.1`，保留 Go 1.27.5，使用 `app.RunApplication` 和 `ui/desktop.OpenWindow` 获取原生全屏所需的窗口句柄。
+- 应用和 Viva 构建工具固定使用 `github.com/vivaui/viva v0.7.3`，保留 Go 1.27.5，使用 `app.RunApplication` 和 `ui/desktop.OpenWindow` 获取原生全屏所需的窗口句柄。
 - 使用 CGO 封装 libVLC，通过视频回调将画面嵌入 Viva 窗口，音频输出和音画同步由 libVLC 管理。
-- Viva v0.7.1 的 `ui/video.OpenURL` 支持文件与 HTTP(S) 地址。RTSP 使用随包提供的 libVLC，解码后的 BGRA 画面由 `ui/image` 和 `gfx.Bitmap` 等比显示。
+- Viva 的 `ui/video.OpenURL` 支持文件与 HTTP(S) 地址。RTSP 使用随包提供的 libVLC，解码后的 BGRA 画面由 `ui/image` 和 `gfx.Bitmap` 等比显示。
 - 使用有界视频帧缓冲，优先显示最新画面，避免积压导致延迟持续增加。
 - 网络连接、解码及资源释放在后台执行，通过 Viva 的 `Invalidator` 和 `OnWake` 更新界面。
 - 默认网络缓存为 300 ms，设置中允许调整。

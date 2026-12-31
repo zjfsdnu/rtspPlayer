@@ -10,7 +10,7 @@ case "$TARGET" in
 esac
 
 vlc_version=3.0.24
-viva_version=v0.7.1
+viva_version=$(go list -m -f '{{.Version}}' github.com/vivaui/viva)
 output=${RTSP_DIST:-$PWD/dist}
 mkdir -p "$output"
 output=$(cd "$output" && pwd)
@@ -147,7 +147,7 @@ case "$TARGET" in
     ;;
   linux)
     artifact="RTSPPlayer-$target_name.tar.gz"
-    tar -czf "$stage/$artifact" -C "$stage" RTSPPlayer
+    COPYFILE_DISABLE=1 tar -czf "$stage/$artifact" -C "$stage" RTSPPlayer
     ;;
 esac
 mv "$stage/$artifact" "$output/$artifact"
